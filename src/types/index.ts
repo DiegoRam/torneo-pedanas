@@ -300,6 +300,10 @@ export interface EstadisticasTorneo {
   totalPuntuaciones: number;
   /** Participants who completed all 4 official stages */
   participantesCompletos: number;
+  /** Total scores expected (participants * 5 stages) */
+  puntuacionesEsperadas: number;
+  /** Participants with pending scores (less than 5 stages) */
+  participantesConPendientes: number;
 }
 
 // =============================================================================

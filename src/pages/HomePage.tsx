@@ -6,7 +6,7 @@
  */
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useClasificacion } from '../hooks';
 
 /**
@@ -17,12 +17,18 @@ interface StatCardProps {
   value: number | string;
   subtitle?: string;
   icon: React.ReactNode;
-  badges?: Array<{ label: string; value: number; colorClass: string }>;
+  badges?: Array<{ label: string; value: number | string; colorClass: string }>;
+  onClick?: () => void;
+  clickable?: boolean;
 }
 
-const StatCard: React.FC<StatCardProps> = ({ title, value, subtitle, icon, badges }) => {
+const StatCard: React.FC<StatCardProps> = ({ title, value, subtitle, icon, badges, onClick, clickable }) => {
+  const cardClasses = `bg-white rounded-xl shadow-md border border-gray-200 p-6 hover:shadow-lg transition-all duration-200 ${
+    clickable ? 'cursor-pointer hover:border-gray-300 hover:-translate-y-0.5' : ''
+  }`;
+
   return (
-    <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200">
+    <div className={cardClasses} onClick={onClick} role={clickable ? 'button' : undefined}>
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">
@@ -115,8 +121,20 @@ const QuickLink: React.FC<QuickLinkProps> = ({
  * Dashboard principal del torneo de tiro con estadisticas y accesos rapidos.
  */
 export const HomePage: React.FC = () => {
+  const navigate = useNavigate();
   const { getEstadisticas } = useClasificacion();
   const stats = getEstadisticas();
+
+  // Calculate progress percentage
+  const progressPercentage = stats.puntuacionesEsperadas > 0
+    ? Math.round((stats.totalPuntuaciones / stats.puntuacionesEsperadas) * 100)
+    : 0;
+
+  const handlePendientesClick = () => {
+    if (stats.participantesConPendientes > 0) {
+      navigate('/participantes-pendientes');
+    }
+  };
 
   return (
     <div className="space-y-8">
@@ -168,14 +186,18 @@ export const HomePage: React.FC = () => {
             ]}
           />
 
-          {/* Total Scores */}
+          {/* Progress Card - Clickable */}
           <StatCard
-            title="Puntuaciones Registradas"
-            value={stats.totalPuntuaciones}
-            subtitle="Total de registros de etapas"
+            title="Progreso de Carga"
+            value={`${stats.totalPuntuaciones}/${stats.puntuacionesEsperadas}`}
+            subtitle={
+              stats.participantesConPendientes > 0
+                ? `${stats.participantesConPendientes} participantes con pendientes - Click para ver`
+                : 'Todas las puntuaciones registradas'
+            }
             icon={
               <svg
-                className="w-6 h-6 text-[var(--color-light)]"
+                className={`w-6 h-6 ${progressPercentage === 100 ? 'text-green-600' : 'text-amber-500'}`}
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -189,6 +211,15 @@ export const HomePage: React.FC = () => {
                 />
               </svg>
             }
+            badges={[
+              {
+                label: 'Progreso',
+                value: `${progressPercentage}%`,
+                colorClass: progressPercentage === 100 ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800',
+              },
+            ]}
+            onClick={handlePendientesClick}
+            clickable={stats.participantesConPendientes > 0}
           />
 
           {/* Completed Participants */}

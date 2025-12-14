@@ -349,12 +349,25 @@ export function calcularEstadisticas(
     return contarEtapasCompletadas(puntuacionesParticipante) === 4;
   }).length;
 
+  // Calculate expected scores (5 stages per participant: prueba + 4 official)
+  const puntuacionesEsperadas = participantes.length * 5;
+
+  // Count participants with pending scores (less than 5 stages completed)
+  const participantesConPendientes = participantes.filter((p) => {
+    const puntuacionesParticipante = puntuaciones.filter(
+      (punt) => punt.participanteId === p.id
+    );
+    return puntuacionesParticipante.length < 5;
+  }).length;
+
   return {
     totalParticipantes: participantes.length,
     participantesLight: participantesLight.length,
     participantesHeavy: participantesHeavy.length,
     totalPuntuaciones: puntuaciones.length,
     participantesCompletos,
+    puntuacionesEsperadas,
+    participantesConPendientes,
   };
 }
 

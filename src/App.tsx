@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { TorneoProvider } from './context/TorneoContext';
 import { Layout } from './components/layout';
-import { HomePage, ParticipantesPage, PuntuacionesPage, ClasificacionPage } from './pages';
+import { HomePage, ParticipantesPage, PuntuacionesPage, ClasificacionPage, ParticipantesPendientesPage } from './pages';
 
 function App() {
   return (
@@ -13,6 +13,7 @@ function App() {
             <Route path="/participantes" element={<ParticipantesPage />} />
             <Route path="/puntuaciones" element={<PuntuacionesPage />} />
             <Route path="/clasificacion" element={<ClasificacionPage />} />
+            <Route path="/participantes-pendientes" element={<ParticipantesPendientesPage />} />
           </Routes>
         </Layout>
       </BrowserRouter>
