@@ -93,9 +93,11 @@ export const Header: React.FC<HeaderProps> = ({ className = '' }) => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Title Section */}
           <div className="flex items-center gap-3">
-            <span className="text-3xl md:text-4xl" aria-hidden="true">
-              🎯
-            </span>
+            <img
+              src="/sit.png"
+              alt="SIT - Sistema Integral de Tiro"
+              className="h-12 md:h-14 w-auto"
+            />
             <h1 className="text-xl md:text-2xl lg:text-3xl font-bold tracking-tight">
               TORNEO DE TIRO CON PEDANAS
             </h1>
