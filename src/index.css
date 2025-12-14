@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Custom theme for Torneo de Tiro */
+@theme {
+  /* Category colors */
+  --color-light: #3b82f6;
+  --color-light-dark: #2563eb;
+  --color-light-light: #93c5fd;
+
+  --color-heavy: #ef4444;
+  --color-heavy-dark: #dc2626;
+  --color-heavy-light: #fca5a5;
+
+  /* Medal colors */
+  --color-gold: #fbbf24;
+  --color-silver: #9ca3af;
+  --color-bronze: #d97706;
+}
+
+/* Base styles */
+body {
+  @apply bg-gray-50 text-gray-900 antialiased;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+/* Category badge utilities */
+.badge-light {
+  @apply bg-light text-white px-2 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-heavy {
+  @apply bg-heavy text-white px-2 py-1 rounded-full text-sm font-medium;
+}
+
+/* Table styles */
+.table-header {
+  @apply bg-gradient-to-b from-gray-100 to-gray-200 text-gray-800 font-semibold text-left border-b-2 border-gray-300;
+}
+
+.table-row {
+  @apply border-b border-gray-200 hover:bg-gray-50/80 transition-all duration-200;
+}
+
+/* Podium styles */
+.podium-gold {
+  @apply bg-gradient-to-b from-yellow-400 to-yellow-500 text-gray-900;
+}
+
+.podium-silver {
+  @apply bg-gradient-to-b from-gray-300 to-gray-400 text-gray-900;
+}
+
+.podium-bronze {
+  @apply bg-gradient-to-b from-amber-500 to-amber-600 text-white;
+}
+
+/* Animation utilities for UI components */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-toast-slide-in {
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-tooltip-fade-in {
+  animation: tooltipFadeIn 0.15s ease-out;
+}
+
+/* Enhanced transition utilities */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover effects */
+.hover-lift {
+  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+}
+
+.hover-scale {
+  @apply transition-transform duration-200 hover:scale-105;
+}
